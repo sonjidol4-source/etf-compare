@@ -6,6 +6,11 @@ on:
     - cron: "40 22 * * 0-4"
     - cron: "10 0 * * 1-5"
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: "캐시 무시하고 다시 다운로드"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +38,7 @@ jobs:
       - name: ETF 비교 + HTML 생성 (이미지 생략)
         env:
           TZ: Asia/Seoul
-        run: python etf_compare_telegram_ready4.py --no-telegram-images --no-open
+        run: python etf_compare_telegram_ready4.py --no-telegram-images --no-open ${{ inputs.force_refresh && '--force-refresh' || '' }}
 
       - name: 다운로드 자료 저장 (다음 날 비교·기간 비교용)
         run: |
