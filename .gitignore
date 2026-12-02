@@ -1,0 +1,11 @@
+# 백업·복사본
+*.bak
+*복사본*
+__pycache__/
+
+# 클라우드에서 다시 만들거나 필요 없는 자료
+data/reports/
+data/logs/
+data/backup_*/
+
+# 저장소에 올리는 자료: data/raw, data/normalized (기간 비교용), data/mobile_site/index.html

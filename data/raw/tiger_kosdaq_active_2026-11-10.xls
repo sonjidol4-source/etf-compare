@@ -1,0 +1,854 @@
+<html>
+<head>
+	<title>미래에셋 ETF</title>
+</head>
+	<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+		<table width="707" border="1" cellspacing="0" cellpadding="0">
+			<tr>
+				<td colspan="7" style='font-weight:bold;background-color:#FFFF66;text-align:center'>
+					&nbsp;-&nbsp;설정/해지현황&nbsp;
+				</td>
+			</tr>
+			<tr>
+				<td colspan="7" style="text-align: right; "></td>
+			</tr>
+			<tr>
+				<td style='background-color:#FFFF66;text-align:center'>No</th>
+				<td style='background-color:#FFFF66;text-align:center'>종목코드</th>
+				<td style='background-color:#FFFF66;text-align:center'>종목명</th>
+				<td style='background-color:#FFFF66;text-align:center'>수량(주)</th>
+						<td style='background-color:#FFFF66;text-align:center'>평가금액(원)</th>
+						<td style='background-color:#FFFF66;text-align:center'>비중(%)</th>
+					<td style='background-color:#FFFF66;text-align:center'> 
+					1주 수익률</td>
+			</tr>
+			<tr>
+					<td style="text-align:center;" width="100">1</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">222800</td>
+							<td style="text-align:center;" width="150">심텍</td>
+							<td style="text-align:center;" width="150">
+								48</td>
+							<td style="text-align:center;" width="150">4,795,200</td>
+										<td style="text-align:center;" width="150">8.7</td>							
+						<td style="text-align:center;" width="150">
+						-17.03</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">2</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">078350</td>
+							<td style="text-align:center;" width="150">한양디지텍</td>
+							<td style="text-align:center;" width="150">
+								102</td>
+							<td style="text-align:center;" width="150">2,963,100</td>
+										<td style="text-align:center;" width="150">5.37</td>							
+						<td style="text-align:center;" width="150">
+						-15.31</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">3</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">089890</td>
+							<td style="text-align:center;" width="150">코세스</td>
+							<td style="text-align:center;" width="150">
+								100</td>
+							<td style="text-align:center;" width="150">2,460,000</td>
+										<td style="text-align:center;" width="150">4.46</td>							
+						<td style="text-align:center;" width="150">
+						-26.79</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">4</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">095340</td>
+							<td style="text-align:center;" width="150">ISC</td>
+							<td style="text-align:center;" width="150">
+								17</td>
+							<td style="text-align:center;" width="150">2,123,300</td>
+										<td style="text-align:center;" width="150">3.85</td>							
+						<td style="text-align:center;" width="150">
+						-24.17</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">5</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">178320</td>
+							<td style="text-align:center;" width="150">서진시스템</td>
+							<td style="text-align:center;" width="150">
+								71</td>
+							<td style="text-align:center;" width="150">1,959,600</td>
+										<td style="text-align:center;" width="150">3.55</td>							
+						<td style="text-align:center;" width="150">
+						-4.00</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">6</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">200470</td>
+							<td style="text-align:center;" width="150">에이팩트</td>
+							<td style="text-align:center;" width="150">
+								265</td>
+							<td style="text-align:center;" width="150">1,905,350</td>
+										<td style="text-align:center;" width="150">3.46</td>							
+						<td style="text-align:center;" width="150">
+						-24.55</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">7</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">456010</td>
+							<td style="text-align:center;" width="150">아이씨티케이</td>
+							<td style="text-align:center;" width="150">
+								102</td>
+							<td style="text-align:center;" width="150">1,723,800</td>
+										<td style="text-align:center;" width="150">3.13</td>							
+						<td style="text-align:center;" width="150">
+						-13.20</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">8</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">131290</td>
+							<td style="text-align:center;" width="150">티에스이</td>
+							<td style="text-align:center;" width="150">
+								10</td>
+							<td style="text-align:center;" width="150">1,714,000</td>
+										<td style="text-align:center;" width="150">3.11</td>							
+						<td style="text-align:center;" width="150">
+						-23.31</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">9</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">253590</td>
+							<td style="text-align:center;" width="150">네오셈</td>
+							<td style="text-align:center;" width="150">
+								131</td>
+							<td style="text-align:center;" width="150">1,689,900</td>
+										<td style="text-align:center;" width="150">3.06</td>							
+						<td style="text-align:center;" width="150">
+						-23.35</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">10</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">121600</td>
+							<td style="text-align:center;" width="150">나노신소재</td>
+							<td style="text-align:center;" width="150">
+								26</td>
+							<td style="text-align:center;" width="150">1,583,400</td>
+										<td style="text-align:center;" width="150">2.87</td>							
+						<td style="text-align:center;" width="150">
+						-10.18</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">11</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">252990</td>
+							<td style="text-align:center;" width="150">샘씨엔에스</td>
+							<td style="text-align:center;" width="150">
+								131</td>
+							<td style="text-align:center;" width="150">1,532,700</td>
+										<td style="text-align:center;" width="150">2.78</td>							
+						<td style="text-align:center;" width="150">
+						-26.65</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">12</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">033790</td>
+							<td style="text-align:center;" width="150">피노</td>
+							<td style="text-align:center;" width="150">
+								237</td>
+							<td style="text-align:center;" width="150">1,516,800</td>
+										<td style="text-align:center;" width="150">2.75</td>							
+						<td style="text-align:center;" width="150">
+						-16.45</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">13</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">107640</td>
+							<td style="text-align:center;" width="150">한중엔시에스</td>
+							<td style="text-align:center;" width="150">
+								39</td>
+							<td style="text-align:center;" width="150">1,517,100</td>
+										<td style="text-align:center;" width="150">2.75</td>							
+						<td style="text-align:center;" width="150">
+						-21.33</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">14</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">214450</td>
+							<td style="text-align:center;" width="150">파마리서치</td>
+							<td style="text-align:center;" width="150">
+								6</td>
+							<td style="text-align:center;" width="150">1,416,000</td>
+										<td style="text-align:center;" width="150">2.57</td>							
+						<td style="text-align:center;" width="150">
+						6.07</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">15</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">251970</td>
+							<td style="text-align:center;" width="150">펌텍코리아</td>
+							<td style="text-align:center;" width="150">
+								17</td>
+							<td style="text-align:center;" width="150">1,173,000</td>
+										<td style="text-align:center;" width="150">2.13</td>							
+						<td style="text-align:center;" width="150">
+						7.14</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">16</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">119850</td>
+							<td style="text-align:center;" width="150">지엔씨에너지</td>
+							<td style="text-align:center;" width="150">
+								31</td>
+							<td style="text-align:center;" width="150">1,160,950</td>
+										<td style="text-align:center;" width="150">2.11</td>							
+						<td style="text-align:center;" width="150">
+						12.46</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">17</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">218410</td>
+							<td style="text-align:center;" width="150">RFHIC</td>
+							<td style="text-align:center;" width="150">
+								27</td>
+							<td style="text-align:center;" width="150">1,146,150</td>
+										<td style="text-align:center;" width="150">2.08</td>							
+						<td style="text-align:center;" width="150">
+						-18.37</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">18</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">073490</td>
+							<td style="text-align:center;" width="150">LIG아큐버</td>
+							<td style="text-align:center;" width="150">
+								33</td>
+							<td style="text-align:center;" width="150">851,400</td>
+										<td style="text-align:center;" width="150">1.54</td>							
+						<td style="text-align:center;" width="150">
+						-4.09</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">19</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">452280</td>
+							<td style="text-align:center;" width="150">한선엔지니어링</td>
+							<td style="text-align:center;" width="150">
+								75</td>
+							<td style="text-align:center;" width="150">821,250</td>
+										<td style="text-align:center;" width="150">1.49</td>							
+						<td style="text-align:center;" width="150">
+						-4.53</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">20</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">226950</td>
+							<td style="text-align:center;" width="150">올릭스</td>
+							<td style="text-align:center;" width="150">
+								11</td>
+							<td style="text-align:center;" width="150">815,100</td>
+										<td style="text-align:center;" width="150">1.48</td>							
+						<td style="text-align:center;" width="150">
+						-20.75</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">21</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">232140</td>
+							<td style="text-align:center;" width="150">와이씨</td>
+							<td style="text-align:center;" width="150">
+								81</td>
+							<td style="text-align:center;" width="150">798,660</td>
+										<td style="text-align:center;" width="150">1.45</td>							
+						<td style="text-align:center;" width="150">
+						-22.97</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">22</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">030530</td>
+							<td style="text-align:center;" width="150">원익홀딩스</td>
+							<td style="text-align:center;" width="150">
+								27</td>
+							<td style="text-align:center;" width="150">734,400</td>
+										<td style="text-align:center;" width="150">1.33</td>							
+						<td style="text-align:center;" width="150">
+						-15.92</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">23</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">144960</td>
+							<td style="text-align:center;" width="150">뉴파워프라즈마</td>
+							<td style="text-align:center;" width="150">
+								65</td>
+							<td style="text-align:center;" width="150">721,500</td>
+										<td style="text-align:center;" width="150">1.31</td>							
+						<td style="text-align:center;" width="150">
+						-20.66</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">24</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">127120</td>
+							<td style="text-align:center;" width="150">제이에스링크</td>
+							<td style="text-align:center;" width="150">
+								37</td>
+							<td style="text-align:center;" width="150">664,890</td>
+										<td style="text-align:center;" width="150">1.21</td>							
+						<td style="text-align:center;" width="150">
+						-2.60</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">25</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">468530</td>
+							<td style="text-align:center;" width="150">프로티나</td>
+							<td style="text-align:center;" width="150">
+								11</td>
+							<td style="text-align:center;" width="150">646,800</td>
+										<td style="text-align:center;" width="150">1.17</td>							
+						<td style="text-align:center;" width="150">
+						22.76</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">26</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">141080</td>
+							<td style="text-align:center;" width="150">리가켐바이오</td>
+							<td style="text-align:center;" width="150">
+								11</td>
+							<td style="text-align:center;" width="150">624,800</td>
+										<td style="text-align:center;" width="150">1.13</td>							
+						<td style="text-align:center;" width="150">
+						-7.94</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">27</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">108490</td>
+							<td style="text-align:center;" width="150">로보티즈</td>
+							<td style="text-align:center;" width="150">
+								3</td>
+							<td style="text-align:center;" width="150">616,500</td>
+										<td style="text-align:center;" width="150">1.12</td>							
+						<td style="text-align:center;" width="150">
+						-19.57</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">28</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">031980</td>
+							<td style="text-align:center;" width="150">피에스케이홀딩스</td>
+							<td style="text-align:center;" width="150">
+								5</td>
+							<td style="text-align:center;" width="150">603,000</td>
+										<td style="text-align:center;" width="150">1.09</td>							
+						<td style="text-align:center;" width="150">
+						-34.10</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">29</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">064290</td>
+							<td style="text-align:center;" width="150">인텍플러스</td>
+							<td style="text-align:center;" width="150">
+								15</td>
+							<td style="text-align:center;" width="150">592,500</td>
+										<td style="text-align:center;" width="150">1.07</td>							
+						<td style="text-align:center;" width="150">
+						-27.39</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">30</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">328130</td>
+							<td style="text-align:center;" width="150">루닛</td>
+							<td style="text-align:center;" width="150">
+								36</td>
+							<td style="text-align:center;" width="150">582,120</td>
+										<td style="text-align:center;" width="150">1.06</td>							
+						<td style="text-align:center;" width="150">
+						4.12</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">31</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">174900</td>
+							<td style="text-align:center;" width="150">앱클론</td>
+							<td style="text-align:center;" width="150">
+								32</td>
+							<td style="text-align:center;" width="150">551,680</td>
+										<td style="text-align:center;" width="150">1</td>							
+						<td style="text-align:center;" width="150">
+						-5.95</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">32</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">006730</td>
+							<td style="text-align:center;" width="150">서부T&D</td>
+							<td style="text-align:center;" width="150">
+								52</td>
+							<td style="text-align:center;" width="150">528,320</td>
+										<td style="text-align:center;" width="150">0.96</td>							
+						<td style="text-align:center;" width="150">
+						-10.72</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">33</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">484590</td>
+							<td style="text-align:center;" width="150">삼양컴텍</td>
+							<td style="text-align:center;" width="150">
+								106</td>
+							<td style="text-align:center;" width="150">516,220</td>
+										<td style="text-align:center;" width="150">0.94</td>							
+						<td style="text-align:center;" width="150">
+						-12.57</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">34</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">036540</td>
+							<td style="text-align:center;" width="150">SFA반도체</td>
+							<td style="text-align:center;" width="150">
+								72</td>
+							<td style="text-align:center;" width="150">497,520</td>
+										<td style="text-align:center;" width="150">0.9</td>							
+						<td style="text-align:center;" width="150">
+						-14.27</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">35</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">095610</td>
+							<td style="text-align:center;" width="150">테스</td>
+							<td style="text-align:center;" width="150">
+								6</td>
+							<td style="text-align:center;" width="150">488,400</td>
+										<td style="text-align:center;" width="150">0.89</td>							
+						<td style="text-align:center;" width="150">
+						-26.47</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">36</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">044490</td>
+							<td style="text-align:center;" width="150">태웅</td>
+							<td style="text-align:center;" width="150">
+								24</td>
+							<td style="text-align:center;" width="150">487,200</td>
+										<td style="text-align:center;" width="150">0.88</td>							
+						<td style="text-align:center;" width="150">
+						-13.80</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">37</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">204620</td>
+							<td style="text-align:center;" width="150">글로벌텍스프리</td>
+							<td style="text-align:center;" width="150">
+								87</td>
+							<td style="text-align:center;" width="150">483,720</td>
+										<td style="text-align:center;" width="150">0.88</td>							
+						<td style="text-align:center;" width="150">
+						-1.94</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">38</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">403870</td>
+							<td style="text-align:center;" width="150">HPSP</td>
+							<td style="text-align:center;" width="150">
+								14</td>
+							<td style="text-align:center;" width="150">482,300</td>
+										<td style="text-align:center;" width="150">0.87</td>							
+						<td style="text-align:center;" width="150">
+						-19.79</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">39</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">382800</td>
+							<td style="text-align:center;" width="150">지앤비에스 에코</td>
+							<td style="text-align:center;" width="150">
+								96</td>
+							<td style="text-align:center;" width="150">463,200</td>
+										<td style="text-align:center;" width="150">0.84</td>							
+						<td style="text-align:center;" width="150">
+						-6.67</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">40</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">138080</td>
+							<td style="text-align:center;" width="150">오이솔루션</td>
+							<td style="text-align:center;" width="150">
+								21</td>
+							<td style="text-align:center;" width="150">437,850</td>
+										<td style="text-align:center;" width="150">0.79</td>							
+						<td style="text-align:center;" width="150">
+						-18.40</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">41</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">456160</td>
+							<td style="text-align:center;" width="150">지투지바이오</td>
+							<td style="text-align:center;" width="150">
+								14</td>
+							<td style="text-align:center;" width="150">434,700</td>
+										<td style="text-align:center;" width="150">0.79</td>							
+						<td style="text-align:center;" width="150">
+						-14.23</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">42</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">298380</td>
+							<td style="text-align:center;" width="150">에이비엘바이오</td>
+							<td style="text-align:center;" width="150">
+								12</td>
+							<td style="text-align:center;" width="150">427,200</td>
+										<td style="text-align:center;" width="150">0.77</td>							
+						<td style="text-align:center;" width="150">
+						-10.44</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">43</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">014620</td>
+							<td style="text-align:center;" width="150">성광벤드</td>
+							<td style="text-align:center;" width="150">
+								21</td>
+							<td style="text-align:center;" width="150">418,740</td>
+										<td style="text-align:center;" width="150">0.76</td>							
+						<td style="text-align:center;" width="150">
+						-33.53</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">44</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">170920</td>
+							<td style="text-align:center;" width="150">엘티씨</td>
+							<td style="text-align:center;" width="150">
+								15</td>
+							<td style="text-align:center;" width="150">382,500</td>
+										<td style="text-align:center;" width="150">0.69</td>							
+						<td style="text-align:center;" width="150">
+						-37.04</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">45</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">085910</td>
+							<td style="text-align:center;" width="150">네오티스</td>
+							<td style="text-align:center;" width="150">
+								23</td>
+							<td style="text-align:center;" width="150">366,850</td>
+										<td style="text-align:center;" width="150">0.67</td>							
+						<td style="text-align:center;" width="150">
+						-17.44</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">46</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">476830</td>
+							<td style="text-align:center;" width="150">알지노믹스</td>
+							<td style="text-align:center;" width="150">
+								20</td>
+							<td style="text-align:center;" width="150">366,200</td>
+										<td style="text-align:center;" width="150">0.66</td>							
+						<td style="text-align:center;" width="150">
+						-15.43</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">47</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">417840</td>
+							<td style="text-align:center;" width="150">저스템</td>
+							<td style="text-align:center;" width="150">
+								31</td>
+							<td style="text-align:center;" width="150">321,780</td>
+										<td style="text-align:center;" width="150">0.58</td>							
+						<td style="text-align:center;" width="150">
+						-17.62</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">48</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">098460</td>
+							<td style="text-align:center;" width="150">고영</td>
+							<td style="text-align:center;" width="150">
+								15</td>
+							<td style="text-align:center;" width="150">313,500</td>
+										<td style="text-align:center;" width="150">0.57</td>							
+						<td style="text-align:center;" width="150">
+						-28.91</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">49</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">005160</td>
+							<td style="text-align:center;" width="150">동국산업</td>
+							<td style="text-align:center;" width="150">
+								98</td>
+							<td style="text-align:center;" width="150">303,800</td>
+										<td style="text-align:center;" width="150">0.55</td>							
+						<td style="text-align:center;" width="150">
+						-9.88</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">50</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">039030</td>
+							<td style="text-align:center;" width="150">이오테크닉스</td>
+							<td style="text-align:center;" width="150">
+								1</td>
+							<td style="text-align:center;" width="150">300,500</td>
+										<td style="text-align:center;" width="150">0.55</td>							
+						<td style="text-align:center;" width="150">
+						-23.24</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">51</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">064760</td>
+							<td style="text-align:center;" width="150">티씨케이</td>
+							<td style="text-align:center;" width="150">
+								2</td>
+							<td style="text-align:center;" width="150">301,000</td>
+										<td style="text-align:center;" width="150">0.55</td>							
+						<td style="text-align:center;" width="150">
+						-21.78</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">52</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">236200</td>
+							<td style="text-align:center;" width="150">슈프리마</td>
+							<td style="text-align:center;" width="150">
+								6</td>
+							<td style="text-align:center;" width="150">306,000</td>
+										<td style="text-align:center;" width="150">0.55</td>							
+						<td style="text-align:center;" width="150">
+						-.78</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">53</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">295310</td>
+							<td style="text-align:center;" width="150">에이치브이엠</td>
+							<td style="text-align:center;" width="150">
+								7</td>
+							<td style="text-align:center;" width="150">304,500</td>
+										<td style="text-align:center;" width="150">0.55</td>							
+						<td style="text-align:center;" width="150">
+						-26.27</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">54</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">159010</td>
+							<td style="text-align:center;" width="150">아스플로</td>
+							<td style="text-align:center;" width="150">
+								12</td>
+							<td style="text-align:center;" width="150">291,000</td>
+										<td style="text-align:center;" width="150">0.53</td>							
+						<td style="text-align:center;" width="150">
+						-25.38</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">55</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">187790</td>
+							<td style="text-align:center;" width="150">나노</td>
+							<td style="text-align:center;" width="150">
+								131</td>
+							<td style="text-align:center;" width="150">262,655</td>
+										<td style="text-align:center;" width="150">0.48</td>							
+						<td style="text-align:center;" width="150">
+						-6.31</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">56</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">356860</td>
+							<td style="text-align:center;" width="150">티엘비</td>
+							<td style="text-align:center;" width="150">
+								9</td>
+							<td style="text-align:center;" width="150">246,600</td>
+										<td style="text-align:center;" width="150">0.45</td>							
+						<td style="text-align:center;" width="150">
+						-29.56</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">57</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">080580</td>
+							<td style="text-align:center;" width="150">오킨스전자</td>
+							<td style="text-align:center;" width="150">
+								13</td>
+							<td style="text-align:center;" width="150">237,120</td>
+										<td style="text-align:center;" width="150">0.43</td>							
+						<td style="text-align:center;" width="150">
+						-24.94</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">58</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">058470</td>
+							<td style="text-align:center;" width="150">리노공업</td>
+							<td style="text-align:center;" width="150">
+								5</td>
+							<td style="text-align:center;" width="150">232,250</td>
+										<td style="text-align:center;" width="150">0.42</td>							
+						<td style="text-align:center;" width="150">
+						-18.51</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">59</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">086390</td>
+							<td style="text-align:center;" width="150">유니테스트</td>
+							<td style="text-align:center;" width="150">
+								24</td>
+							<td style="text-align:center;" width="150">231,120</td>
+										<td style="text-align:center;" width="150">0.42</td>							
+						<td style="text-align:center;" width="150">
+						-11.33</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">60</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">493330</td>
+							<td style="text-align:center;" width="150">지에프아이</td>
+							<td style="text-align:center;" width="150">
+								26</td>
+							<td style="text-align:center;" width="150">225,420</td>
+										<td style="text-align:center;" width="150">0.41</td>							
+						<td style="text-align:center;" width="150">
+						-7.47</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">61</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">082920</td>
+							<td style="text-align:center;" width="150">비츠로셀</td>
+							<td style="text-align:center;" width="150">
+								9</td>
+							<td style="text-align:center;" width="150">182,250</td>
+										<td style="text-align:center;" width="150">0.33</td>							
+						<td style="text-align:center;" width="150">
+						-17.52</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">62</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">092460</td>
+							<td style="text-align:center;" width="150">한라IMS</td>
+							<td style="text-align:center;" width="150">
+								14</td>
+							<td style="text-align:center;" width="150">176,400</td>
+										<td style="text-align:center;" width="150">0.32</td>							
+						<td style="text-align:center;" width="150">
+						-12.80</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">63</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">196170</td>
+							<td style="text-align:center;" width="150">알테오젠</td>
+							<td style="text-align:center;" width="150">
+								1</td>
+							<td style="text-align:center;" width="150">168,400</td>
+										<td style="text-align:center;" width="150">0.31</td>							
+						<td style="text-align:center;" width="150">
+						-20.94</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">64</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">323280</td>
+							<td style="text-align:center;" width="150">태성</td>
+							<td style="text-align:center;" width="150">
+								4</td>
+							<td style="text-align:center;" width="150">172,400</td>
+										<td style="text-align:center;" width="150">0.31</td>							
+						<td style="text-align:center;" width="150">
+						-15.32</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">65</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">319660</td>
+							<td style="text-align:center;" width="150">피에스케이</td>
+							<td style="text-align:center;" width="150">
+								2</td>
+							<td style="text-align:center;" width="150">162,800</td>
+										<td style="text-align:center;" width="150">0.3</td>							
+						<td style="text-align:center;" width="150">
+						-28.09</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">66</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">089970</td>
+							<td style="text-align:center;" width="150">브이엠</td>
+							<td style="text-align:center;" width="150">
+								5</td>
+							<td style="text-align:center;" width="150">157,000</td>
+										<td style="text-align:center;" width="150">0.28</td>							
+						<td style="text-align:center;" width="150">
+						-24.70</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">67</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">347850</td>
+							<td style="text-align:center;" width="150">디앤디파마텍</td>
+							<td style="text-align:center;" width="150">
+								4</td>
+							<td style="text-align:center;" width="150">151,800</td>
+										<td style="text-align:center;" width="150">0.28</td>							
+						<td style="text-align:center;" width="150">
+						-7.89</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">68</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">397030</td>
+							<td style="text-align:center;" width="150">에이프릴바이오</td>
+							<td style="text-align:center;" width="150">
+								14</td>
+							<td style="text-align:center;" width="150">151,480</td>
+										<td style="text-align:center;" width="150">0.27</td>							
+						<td style="text-align:center;" width="150">
+						-8.77</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">69</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">077360</td>
+							<td style="text-align:center;" width="150">덕산하이메탈</td>
+							<td style="text-align:center;" width="150">
+								21</td>
+							<td style="text-align:center;" width="150">143,850</td>
+										<td style="text-align:center;" width="150">0.26</td>							
+						<td style="text-align:center;" width="150">
+						-27.89</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">70</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">078600</td>
+							<td style="text-align:center;" width="150">대주전자재료</td>
+							<td style="text-align:center;" width="150">
+								2</td>
+							<td style="text-align:center;" width="150">145,600</td>
+										<td style="text-align:center;" width="150">0.26</td>							
+						<td style="text-align:center;" width="150">
+						-21.13</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">71</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">189300</td>
+							<td style="text-align:center;" width="150">인텔리안테크</td>
+							<td style="text-align:center;" width="150">
+								3</td>
+							<td style="text-align:center;" width="150">131,250</td>
+										<td style="text-align:center;" width="150">0.24</td>							
+						<td style="text-align:center;" width="150">
+						-16.03</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">72</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">440110</td>
+							<td style="text-align:center;" width="150">파두</td>
+							<td style="text-align:center;" width="150">
+								4</td>
+							<td style="text-align:center;" width="150">131,400</td>
+										<td style="text-align:center;" width="150">0.24</td>							
+						<td style="text-align:center;" width="150">
+						-27.64</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">73</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">355150</td>
+							<td style="text-align:center;" width="150">코스텍시스</td>
+							<td style="text-align:center;" width="150">
+								8</td>
+							<td style="text-align:center;" width="150">84,960</td>
+										<td style="text-align:center;" width="150">0.15</td>							
+						<td style="text-align:center;" width="150">
+						-24.09</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">74</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">317330</td>
+							<td style="text-align:center;" width="150">덕산테코피아</td>
+							<td style="text-align:center;" width="150">
+								4</td>
+							<td style="text-align:center;" width="150">34,400</td>
+										<td style="text-align:center;" width="150">0.06</td>							
+						<td style="text-align:center;" width="150">
+						-11.98</td>
+				</tr>
+			<tr>
+					<td style="text-align:center;" width="100">75</td>
+					<td style="text-align:center;mso-number-format:'\@';" width="125">KRD010010001</td>
+							<td style="text-align:center;" width="150">원화예금</td>
+							<td style="text-align:center;" width="150">
+								480,459</td>
+							<td style="text-align:center;" width="150">480,459</td>
+										<td style="text-align:center;" width="150">0.87</td>							
+						<td style="text-align:center;" width="150">
+						
+								-
+							</td>
+				</tr>
+			</table>
+	</body>
+</html>

@@ -1,0 +1,62 @@
+name: ETF 일간 리포트
+
+on:
+  schedule:
+    # GitHub cron은 UTC 기준. 한국시간 평일 07:40, 09:10 (TIGER 늦은 업로드 대비 2회)
+    - cron: "40 22 * * 0-4"
+    - cron: "10 0 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: etf-daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: ETF 비교 + HTML 생성 (이미지 생략)
+        env:
+          TZ: Asia/Seoul
+        run: python etf_compare_telegram_ready4.py --no-telegram-images --no-open
+
+      - name: 다운로드 자료 저장 (다음 날 비교·기간 비교용)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw data/normalized data/mobile_site/index.html
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "데이터 갱신 $(TZ=Asia/Seoul date +%F_%H%M)"
+            git push
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: data/mobile_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
