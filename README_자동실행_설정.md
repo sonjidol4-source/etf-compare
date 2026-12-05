@@ -3,39 +3,22 @@
 이 폴더는 ETF 구성종목 비교 HTML을 매일 만들어 iPhone에서 링크로 볼 수 있게 하려는 배포용 묶음입니다.
 **텔레그램용 PNG 이미지는 만들지 않습니다. HTML만 생성합니다.**
 
-## 현재 상태 (2026-12-02 기준)
-| 항목 | 상태 |
+## 현재 구성 (2026-12-05 변경: PC 실행 방식)
+| 항목 | 내용 |
 |---|---|
-| GitHub 저장소 | https://github.com/sonjidol4-source/etf-compare (공개, 이 폴더가 루트, 브랜치 `main`) |
-| GitHub Pages | **https://sonjidol4-source.github.io/etf-compare/** — Source: GitHub Actions로 설정 완료 |
-| 워크플로 | `.github/workflows/daily.yml` — 평일 한국시간 07:40, 09:10 예약 실행 + 수동 실행 |
-| 수동 실행 결과 | 성공. 현재 페이지에 ETF 5개 모두 표시 (12/1 → 12/2, PC에서 받아 둔 캐시 사용) |
+| 실행 | **이 PC**의 Windows 작업 스케줄러 "ETF 비교 리포트 (PC 실행 후 GitHub 업로드)" — 평일 07:40, 09:15 |
+| 하는 일 | `run_and_push.cmd` → `git pull` → 스크립트 실행(5개 ETF 모두 처리) → `data/raw`·`normalized`·`index.html` 커밋·push |
+| 배포 | push로 `data/mobile_site/index.html`이 바뀌면 `.github/workflows/daily.yml`이 GitHub Pages에 올림 (클라우드 예약 실행은 껐음) |
+| 주소 | https://sonjidol4-source.github.io/etf-compare/ |
+| 로그 | `run_log.txt` (저장소에는 안 올라감) |
 
-iPhone: Safari에서 위 Pages 주소를 열고 공유 → "홈 화면에 추가".
+- 이유: KoAct(samsungactive.co.kr)·TIGER(miraeasset.com)가 해외 서버(GitHub Actions)를 403으로 막음. 국내 IP인 PC에서 돌려야 5개 모두 갱신됨.
+- **아침에 PC가 켜져 있어야 함.** 꺼져 있었다면 켠 뒤 가능한 한 빨리 실행됨(StartWhenAvailable). 급하면 `run_and_push.cmd`를 직접 더블클릭.
+- 수동 배포만 다시 하고 싶으면 GitHub Actions에서 "ETF 리포트 배포"를 Run workflow.
+- 푸시가 막히면 `run_log.txt` 끝부분 확인 (`[실패] git push` 등).
+
+iPhone: Safari에서 위 주소를 열고 공유 → "홈 화면에 추가".
 (파일 앱에서 HTML 파일을 직접 열면 미리보기(Quick Look) 화면이라 탭·버튼이 눌리지 않습니다. 반드시 링크로 여세요.)
-
-## ⚠️ 확인된 문제: 해외 서버에서 2개 운용사 차단
-GitHub Actions(해외 데이터센터)에서 캐시 없이 새로 받아 본 결과:
-
-| ETF | 사이트 | 결과 |
-|---|---|---|
-| TIME 코스닥 / TIME 코스피 | timeetf.co.kr | 정상 |
-| DS 코스닥 | dsetf.com | 정상 |
-| KoAct 코스닥 | samsungactive.co.kr | **403 Forbidden** |
-| TIGER 코스닥 | investments.miraeasset.com | **403 Forbidden** |
-
-→ 지금 구성 그대로 두면 **다음 영업일부터 클라우드에서는 3개만 갱신**되고, KoAct·TIGER는 페이지에서 "자료 없음"으로 빠집니다.
-
-### 해결 선택지 (아직 결정 안 됨)
-1. **PC에서 실행 + 업로드 (추천):** 원래 PC 폴더(`D:\etf\etfnew`, 국내 IP)에서 스크립트를 실행한 뒤 `index.html`과 `data/raw`, `data/normalized`를 이 저장소에 push. 5개 모두 처리됨. 아침에 PC가 켜져 있어야 하며 Windows 작업 스케줄러로 자동화 가능.
-   - 이때 GitHub 쪽 예약 실행(`schedule`)은 끄거나, PC 업로드와 충돌하지 않게 정리해야 합니다. Pages 배포는 push 시 실행되도록 바꾸면 됩니다.
-2. **클라우드에서 3개만:** 지금 그대로. PC 불필요, KoAct·TIGER 제외.
-3. **국내 IP 경유:** 국내 클라우드 서버(유료)나 self-hosted runner를 국내 PC에 두는 방식. 설정이 복잡함.
-
-PC 쪽 실행 명령 (Python 3.13):
-```
-python etf_compare_telegram_ready4.py --no-telegram-images --no-open
-```
 
 ## 남은 작업: 텍스트 알림 (요청됨, 미구현)
 사용자 요청: **"수량 변화"와 "비중 증가"만 텍스트로 알려 주기.**
