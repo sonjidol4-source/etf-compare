@@ -9,3 +9,6 @@ data/logs/
 data/backup_*/
 
 # 저장소에 올리는 자료: data/raw, data/normalized (기간 비교용), data/mobile_site/index.html
+
+# PC 실행 로그
+run_log.txt
