@@ -12,3 +12,7 @@ data/backup_*/
 
 # PC 실행 로그
 run_log.txt
+
+# 텔레그램 토큰은 저장소 밖(~/.etf_telegram.env)에만 둔다
+.etf_telegram.env
+*.env

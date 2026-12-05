@@ -2713,6 +2713,8 @@ def parse_args():
     p.add_argument("--no-html", action="store_true", help="HTML 생성 생략")
     p.add_argument("--no-open", action="store_true", help="생성된 통합보고서/HTML 자동 열기 생략")
     p.add_argument("--no-telegram-images", action="store_true", help="텔레그램용 PNG 생성 생략")
+    p.add_argument("--no-alert", action="store_true", help="텔레그램 텍스트 알림 생략")
+    p.add_argument("--alert-dry-run", action="store_true", help="알림 문구만 화면에 출력(전송·기록 없음)")
     return p.parse_args()
 
 def open_generated_reports(paths):
@@ -2727,6 +2729,103 @@ def open_generated_reports(paths):
             log.info(f"보고서 열기: {path}")
         except Exception as e:
             log.warning(f"보고서 자동 열기 실패 (파일은 저장됨): {path}: {e}")
+
+
+# ── 텔레그램 텍스트 알림 (수량 변화·비중 증가만) ──────────────────────────────
+# 봇 토큰·chat id는 저장소 밖 파일(~/.etf_telegram.env) 또는 환경변수에서만 읽는다.
+#   ETF_TG_BOT_TOKEN=...   ETF_TG_CHAT_ID=...
+ALERT_ENV = Path.home() / ".etf_telegram.env"
+ALERT_STATE = LOGS / "alert_sent.json"
+PAGE_URL = "https://sonjidol4-source.github.io/etf-compare/"
+
+
+def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
+    cfg = {k: os.environ.get(k) for k in ("ETF_TG_BOT_TOKEN", "ETF_TG_CHAT_ID")}
+    if ALERT_ENV.exists():
+        for line in ALERT_ENV.read_text(encoding="utf-8-sig").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                k, v = k.strip(), v.strip().strip('"').strip("'")
+                if k in cfg and not cfg[k]:
+                    cfg[k] = v
+    return cfg["ETF_TG_BOT_TOKEN"] or None, cfg["ETF_TG_CHAT_ID"] or None
+
+
+def _build_alert_text(key: str, res: dict, wlimit: int = 5, qlimit: int = 8) -> str:
+    """ETF 한 개의 '비중 증가'와 '수량 변화' 텍스트. 현금은 제외한다."""
+    title = f"{ETFS[key]['short_label']}  {res['_prev_d']:%m/%d}→{res['_curr_d']:%m/%d}"
+    lines = [f"■ {title}"]
+
+    ups = [x for x in res.get("up", []) if x["d"] > 0 and not _is_cash(x["n"])]
+    lines.append(f"▲ 비중 증가 TOP{min(len(ups), wlimit)}" if ups else "▲ 비중 증가")
+    for x in ups[:wlimit]:
+        tag = " [신규]" if x["p"] == 0 else ""
+        lines.append(f" · {x['n']}{tag} {x['d']:+.2f}%p ({x['p']:.2f}→{x['c']:.2f})")
+    if not ups:
+        lines.append(" · 없음")
+
+    q = [x for x in res.get("qty_chg", []) if not _is_cash(x["n"])]
+    for label, up in (("수량 증가", True), ("수량 감소", False)):
+        items = [x for x in q if (x["dq"] > 0) == up]
+        items.sort(key=lambda x: abs(x.get("d") or 0), reverse=True)
+        lines.append(f"{'🔼' if up else '🔽'} {label} ({len(items)})")
+        for x in items[:qlimit]:
+            lines.append(f" · {x['n']} {x['dq']:+,}주")
+        if len(items) > qlimit:
+            lines.append(f" · 외 {len(items) - qlimit}종목")
+        if not items:
+            lines.append(" · 없음")
+    return "\n".join(lines)
+
+
+def send_telegram_alerts(results: dict, dry_run: bool = False) -> None:
+    """아직 알리지 않은 (ETF, 기준일)만 모아 한 번에 보낸다. 실패해도 실행은 계속."""
+    token, chat_id = _load_alert_cfg()
+    if not dry_run and not (token and chat_id):
+        log.info("텔레그램 알림 생략: 토큰/채팅 ID 미설정 (~/.etf_telegram.env)")
+        return
+    try:
+        sent = json.loads(ALERT_STATE.read_text(encoding="utf-8")) if ALERT_STATE.exists() else {}
+    except Exception:
+        sent = {}
+    todo = [k for k in HTML_ORDER
+            if k in results and (dry_run or sent.get(k) != results[k]["_curr_d"].isoformat())]
+    if not todo:
+        log.info("텔레그램 알림: 새로 알릴 ETF 없음")
+        return
+
+    blocks = [_build_alert_text(k, results[k]) for k in todo]
+    chunks, cur = [], ""
+    for b in blocks:  # 텔레그램 한도 4096자 → 여유 있게 나눔
+        if cur and len(cur) + len(b) + 2 > 3500:
+            chunks.append(cur)
+            cur = ""
+        cur = f"{cur}\n\n{b}" if cur else b
+    if cur:
+        chunks.append(cur)
+    chunks[-1] += f"\n\n{PAGE_URL}"
+
+    if dry_run:
+        print("\n\n──────\n\n".join(chunks))
+        return
+    for c in chunks:
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                data={"chat_id": chat_id, "text": c, "disable_web_page_preview": "true"},
+                timeout=20,
+            )
+            ok = r.status_code == 200
+        except Exception as e:  # 예외 메시지에 토큰이 든 URL이 섞이므로 종류만 기록
+            log.warning(f"텔레그램 전송 실패: {type(e).__name__}")
+            return
+        if not ok:
+            log.warning(f"텔레그램 전송 실패: HTTP {r.status_code}")
+            return
+    for k in todo:
+        sent[k] = results[k]["_curr_d"].isoformat()
+    ALERT_STATE.write_text(json.dumps(sent, ensure_ascii=False, indent=1), encoding="utf-8")
+    log.info(f"텔레그램 알림 전송 완료: {', '.join(ETFS[k]['short_label'] for k in todo)}")
 
 
 def main():
@@ -2854,6 +2953,12 @@ def main():
         log.info("HTML 생성 생략 (--no-html)")
     else:
         log.warning("처리된 ETF 없음 → HTML 생성 생략")
+
+    if html_results and not args.no_alert:
+        try:
+            send_telegram_alerts(html_results, dry_run=args.alert_dry_run)
+        except Exception as e:
+            log.warning(f"텔레그램 알림 처리 중 오류(무시): {type(e).__name__}: {e}")
 
     if not args.no_open:
         open_generated_reports(generated_paths)
