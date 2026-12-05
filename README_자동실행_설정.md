@@ -20,18 +20,21 @@
 iPhone: Safari에서 위 주소를 열고 공유 → "홈 화면에 추가".
 (파일 앱에서 HTML 파일을 직접 열면 미리보기(Quick Look) 화면이라 탭·버튼이 눌리지 않습니다. 반드시 링크로 여세요.)
 
-## 남은 작업: 텍스트 알림 (요청됨, 미구현)
-사용자 요청: **"수량 변화"와 "비중 증가"만 텍스트로 알려 주기.**
-- 추천 방식: 텔레그램 봇 메시지. 봇은 사용자가 BotFather에서 직접 만들고, 봇 토큰과 chat id는 사용자가 직접 넣어야 합니다 (GitHub Secrets 또는 PC 환경변수). 토큰을 코드나 저장소에 넣지 마세요.
-- 참고할 코드: 스크립트 안의 `_build_view_data()` 결과(`up`/`dn` = 비중 증가/감소, `qUp`/`qDn` = 수량 증가/감소), `_qty_names_text()`(수량 변화 종목 이름 텍스트), `write_combined_report()`(ETF 통합 txt 리포트).
-- 알림은 실제로 5개를 모두 처리할 수 있는 곳(위 선택지 1이면 PC)에서 보내는 것이 맞습니다.
+## 텔레그램 텍스트 알림 (구현됨, 봇 토큰 설정 필요)
+- 보내는 내용: ETF별 **비중 증가 TOP5**, **수량 증가·감소 종목**(현금 제외) + 페이지 링크. 이미지 없음.
+- 아침 실행 때 `run_and_push.cmd`가 스크립트를 돌리면서 같이 보냄. 같은 (ETF, 기준일)은 한 번만 보냄(`data/logs/alert_sent.json`) → 09:15 재실행 때는 새로 갱신된 ETF만 감.
+- 토큰·chat id는 저장소 밖 `C:\Users\HP\.etf_telegram.env`에만 저장 (`telegram_setup.py`가 만들어 줌). 없으면 알림만 건너뜀.
+- 설정: BotFather에서 봇 생성 → 봇에게 아무 말 전송 → `python telegram_setup.py` 실행(토큰 붙여넣기).
+- 확인용: `python etf_compare_telegram_ready4.py --no-telegram-images --no-open --alert-dry-run` (전송 없이 문구만 출력), 끄기: `--no-alert`.
 
 ## 폴더 구성
 | 경로 | 설명 |
 |---|---|
 | `etf_compare_telegram_ready4.py` | 본 스크립트. 수정 없이 리눅스(ubuntu-latest, Python 3.13)에서 동작 확인 |
+| `run_and_push.cmd` | 작업 스케줄러가 실행: pull → 스크립트 → push |
+| `telegram_setup.py` | 알림용 봇 토큰·chat id 1회 설정 |
 | `requirements.txt` | 필요한 패키지 (PC에서 검증된 버전으로 고정) |
-| `.github/workflows/daily.yml` | 자동 실행 + 데이터 커밋 + Pages 배포 |
+| `.github/workflows/daily.yml` | push 시 GitHub Pages 배포 (데이터 생성은 PC) |
 | `.gitignore` / `.gitattributes` | 백업·로그·리포트 제외 / 줄바꿈 변환 금지(원본 엑셀 보호) |
 | `data/raw/` | 운용사 원본 (다음 날 비교의 '전일' 자료) |
 | `data/normalized/` | 정규화 CSV (3·5·10거래일 기간 비교에 필요) |
