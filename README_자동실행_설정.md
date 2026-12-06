@@ -22,7 +22,7 @@ iPhone: Safari에서 위 주소를 열고 공유 → "홈 화면에 추가".
 
 ## 텔레그램 텍스트 알림
 - 내용: ETF별 **비중 증가 TOP5**, **수량 증가·감소 종목**(현금 제외) + 페이지 링크. **신규 편입, 비중 증가율 ≥20%, 수량 증가율 ≥10%**는 굵게+밑줄(`WEIGHT_RATE_HI`·`QTY_RATE_HI`).
-- 받는 곳: 수급 레이더·피어앤펄스 봇의 **개인 대화**(`entry-telegram.dpapi`)와 **수급레이더 채널**(`board-telegram.dpapi`). `kiwoom-flow-radar\data`의 암호 파일(Windows 계정 암호화)을 직접 읽어 쓰며 토큰 복사 없음. 한 곳만 쓰려면 환경변수 `ETF_TG_DPAPI_FILE=entry-telegram.dpapi`. 다른 봇은 `telegram_setup.py`(`~\.etf_telegram.env`)가 우선.
+- 받는 곳: 수급 레이더·피어앤펄스 봇의 **개인 대화**(`entry-telegram.dpapi`)와 **수급레이더 채널**(`board-telegram.dpapi`). `kiwoom-flow-radar\data`의 암호 파일(Windows 계정 암호화)을 직접 읽어 쓰며 토큰 복사 없음. **채널로 가는 메시지에는 GitHub 페이지 주소를 넣지 않음**(다른 사람도 보므로). 한 곳만 쓰려면 환경변수 `ETF_TG_DPAPI_FILE=entry-telegram.dpapi`. 다른 봇은 `telegram_setup.py`(`~\.etf_telegram.env`)가 우선.
 - 보내는 시점: 5개 ETF가 모두 기준일 자료로 갱신되면 한 번에 전송. `--alert-deadline`(기본 09:30 KST)까지 안 모이면 모인 것만 보내고 맨 위에 "아직 자료가 올라오지 않은 곳"을 표시, 나머지는 올라오는 대로 따로 전송.
 - 같은 (받는 곳, ETF, 기준일)은 한 번만 전송(`data/logs/alert_sent.json`).
 - 확인/끄기: `--alert-dry-run`(문구만 출력), `--no-alert`.

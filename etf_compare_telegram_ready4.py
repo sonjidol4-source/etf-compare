@@ -2846,7 +2846,7 @@ def _build_alert_text(key: str, res: dict, wlimit: int = 5, qlimit: int = 8) -> 
     return "\n".join(lines)
 
 
-def _chunk_alert_blocks(blocks: list, header: str = "") -> list:
+def _chunk_alert_blocks(blocks: list, header: str = "", with_url: bool = True) -> list:
     """텔레그램 한도(4096자)를 넘지 않게 ETF 단위로 나눈다."""
     chunks, cur = [], header
     for b in blocks:
@@ -2856,7 +2856,8 @@ def _chunk_alert_blocks(blocks: list, header: str = "") -> list:
         cur = f"{cur}\n\n{b}" if cur else b
     if cur:
         chunks.append(cur)
-    chunks[-1] += f"\n\n{PAGE_URL}"
+    if with_url:
+        chunks[-1] += f"\n\n{PAGE_URL}"
     return chunks
 
 
@@ -2902,7 +2903,9 @@ def send_telegram_alerts(results: dict, curr_d: date, dry_run: bool = False,
         header = ""
         if missing:
             header = f"※ 아직 자료가 올라오지 않은 곳: {escape(', '.join(missing))}"
-        chunks = _chunk_alert_blocks([_build_alert_text(k, results[k]) for k in todo], header)
+        # 수급레이더 채널은 다른 사람도 보므로 GitHub 페이지 주소는 빼고 보낸다
+        chunks = _chunk_alert_blocks([_build_alert_text(k, results[k]) for k in todo], header,
+                                     with_url=name != "board-telegram")
         ok_all = True
         for c in chunks:
             try:
