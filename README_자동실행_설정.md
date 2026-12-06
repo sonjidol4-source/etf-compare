@@ -23,8 +23,8 @@ iPhone: Safari에서 위 주소를 열고 공유 → "홈 화면에 추가".
 ## 텔레그램 텍스트 알림 (구현됨, 봇 토큰 설정 필요)
 - 보내는 내용: ETF별 **비중 증가 TOP5**, **수량 증가·감소 종목**(현금 제외) + 페이지 링크. 이미지 없음.
 - 아침 실행 때 `run_and_push.cmd`가 스크립트를 돌리면서 같이 보냄. 같은 (ETF, 기준일)은 한 번만 보냄(`data/logs/alert_sent.json`) → 09:15 재실행 때는 새로 갱신된 ETF만 감.
-- 토큰·chat id는 저장소 밖 `C:\Users\HP\.etf_telegram.env`에만 저장 (`telegram_setup.py`가 만들어 줌). 없으면 알림만 건너뜀.
-- 설정: BotFather에서 봇 생성 → 봇에게 아무 말 전송 → `python telegram_setup.py` 실행(토큰 붙여넣기).
+- 봇은 수급 레이더·피어앤펄스가 쓰는 것을 그대로 씀: `kiwoom-flow-radardataentry-telegram.dpapi`(개인 알림)를 Windows 계정으로 직접 해독해 읽음. 토큰 복사 없음. 수급레이더 채널로 보내려면 환경변수 `ETF_TG_DPAPI_FILE=board-telegram.dpapi`. 별도 봇을 쓰려면 `telegram_setup.py`(`~.etf_telegram.env`)가 우선 적용됨.
+- 별도 설정 필요 없음 (위 봇 사용).
 - 확인용: `python etf_compare_telegram_ready4.py --no-telegram-images --no-open --alert-dry-run` (전송 없이 문구만 출력), 끄기: `--no-alert`.
 
 ## 폴더 구성

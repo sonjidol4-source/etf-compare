@@ -2739,6 +2739,37 @@ ALERT_STATE = LOGS / "alert_sent.json"
 PAGE_URL = "https://sonjidol4-source.github.io/etf-compare/"
 
 
+# 수급 레이더·피어앤펄스가 쓰는 봇 설정(Windows 계정으로 암호화된 파일). 토큰을 복사하지 않고 여기서 바로 읽는다.
+#  - entry-telegram.dpapi : 개인 알림 (기본)
+#  - board-telegram.dpapi : 수급레이더 채널로 보내고 싶을 때 ETF_TG_DPAPI_FILE 환경변수로 지정
+RADAR_DPAPI_DIR = BASE.parent.parent / "kiwoom-flow-radar" / "data"
+
+
+def _load_radar_dpapi() -> Tuple[Optional[str], Optional[str]]:
+    name = os.environ.get("ETF_TG_DPAPI_FILE") or "entry-telegram.dpapi"
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        raw = bytes.fromhex((RADAR_DPAPI_DIR / name).read_text(encoding="utf-8").strip())
+
+        class Blob(ctypes.Structure):
+            _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_char))]
+
+        buf = ctypes.create_string_buffer(raw, len(raw))
+        src = Blob(len(raw), ctypes.cast(buf, ctypes.POINTER(ctypes.c_char)))
+        out = Blob()
+        if not ctypes.windll.crypt32.CryptUnprotectData(ctypes.byref(src), None, None, None, None, 0, ctypes.byref(out)):
+            return None, None
+        try:
+            cfg = json.loads(ctypes.string_at(out.pbData, out.cbData).decode("utf-8"))
+        finally:
+            ctypes.windll.kernel32.LocalFree(out.pbData)
+        return str(cfg.get("token") or "") or None, str(cfg.get("chat_id") or "") or None
+    except Exception:
+        return None, None
+
+
 def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
     cfg = {k: os.environ.get(k) for k in ("ETF_TG_BOT_TOKEN", "ETF_TG_CHAT_ID")}
     if ALERT_ENV.exists():
@@ -2748,6 +2779,8 @@ def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
                 k, v = k.strip(), v.strip().strip('"').strip("'")
                 if k in cfg and not cfg[k]:
                     cfg[k] = v
+    if not (cfg["ETF_TG_BOT_TOKEN"] and cfg["ETF_TG_CHAT_ID"]):
+        return _load_radar_dpapi()
     return cfg["ETF_TG_BOT_TOKEN"] or None, cfg["ETF_TG_CHAT_ID"] or None
 
 
