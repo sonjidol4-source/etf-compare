@@ -2784,16 +2784,31 @@ def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
     return cfg["ETF_TG_BOT_TOKEN"] or None, cfg["ETF_TG_CHAT_ID"] or None
 
 
+# 굵게+밑줄로 강조하는 기준: 신규 편입, 또는 증가율이 아래 값 이상
+WEIGHT_RATE_HI = 20.0   # 비중 증가율(%) = 비중 증가폭 ÷ 전일 비중
+QTY_RATE_HI = 10.0      # 수량 증가율(%) = 수량 증가분 ÷ 전일 수량
+
+
+def _hl(text: str, on: bool) -> str:
+    t = escape(text)
+    return f"<b><u>{t}</u></b>" if on else t
+
+
 def _build_alert_text(key: str, res: dict, wlimit: int = 5, qlimit: int = 8) -> str:
-    """ETF 한 개의 '비중 증가'와 '수량 변화' 텍스트. 현금은 제외한다."""
+    """ETF 한 개의 '비중 증가'와 '수량 변화' 텍스트(텔레그램 HTML). 현금은 제외한다.
+    신규 편입·증가율 높은 종목은 굵게+밑줄."""
     title = f"{ETFS[key]['short_label']}  {res['_prev_d']:%m/%d}→{res['_curr_d']:%m/%d}"
-    lines = [f"■ {title}"]
+    lines = [f"■ <b>{escape(title)}</b>"]
 
     ups = [x for x in res.get("up", []) if x["d"] > 0 and not _is_cash(x["n"])]
     lines.append(f"▲ 비중 증가 TOP{min(len(ups), wlimit)}" if ups else "▲ 비중 증가")
     for x in ups[:wlimit]:
-        tag = " [신규]" if x["p"] == 0 else ""
-        lines.append(f" · {x['n']}{tag} {x['d']:+.2f}%p ({x['p']:.2f}→{x['c']:.2f})")
+        new = x["p"] == 0
+        rate = None if new else x["d"] / x["p"] * 100
+        tail = f"{x['d']:+.2f}%p ({x['p']:.2f}→{x['c']:.2f}"
+        tail += ")" if new else f", {rate:+.0f}%)"
+        hi = new or rate >= WEIGHT_RATE_HI
+        lines.append(" · " + _hl(f"{x['n']}{' [신규]' if new else ''} {tail}", hi))
     if not ups:
         lines.append(" · 없음")
 
@@ -2803,7 +2818,15 @@ def _build_alert_text(key: str, res: dict, wlimit: int = 5, qlimit: int = 8) -> 
         items.sort(key=lambda x: abs(x.get("d") or 0), reverse=True)
         lines.append(f"{'🔼' if up else '🔽'} {label} ({len(items)})")
         for x in items[:qlimit]:
-            lines.append(f" · {x['n']} {x['dq']:+,}주")
+            new = up and x.get("qp") == 0
+            rate = x.get("pct")
+            txt = f"{x['n']} {x['dq']:+,}주"
+            if new:
+                txt += " [신규]"
+            elif up and rate is not None:
+                txt += f" ({rate:+.0f}%)"
+            hi = up and (new or (rate is not None and rate >= QTY_RATE_HI))
+            lines.append(" · " + _hl(txt, hi))
         if len(items) > qlimit:
             lines.append(f" · 외 {len(items) - qlimit}종목")
         if not items:
@@ -2845,7 +2868,8 @@ def send_telegram_alerts(results: dict, dry_run: bool = False) -> None:
         try:
             r = requests.post(
                 f"https://api.telegram.org/bot{token}/sendMessage",
-                data={"chat_id": chat_id, "text": c, "disable_web_page_preview": "true"},
+                data={"chat_id": chat_id, "text": c, "parse_mode": "HTML",
+                      "disable_web_page_preview": "true"},
                 timeout=20,
             )
             ok = r.status_code == 200
