@@ -5,6 +5,8 @@ setlocal
 cd /d "%~dp0"
 set "PY313=%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
 set "LOG=%~dp0run_log.txt"
+rem 로그가 2MB를 넘으면 비우고 새로 시작 (5분마다 돌기 때문)
+for %%A in ("%LOG%") do if %%~zA gtr 2000000 del "%LOG%"
 set PYTHONUTF8=1
 set PYTHONIOENCODING=utf-8
 

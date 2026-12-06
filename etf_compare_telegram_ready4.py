@@ -2714,6 +2714,8 @@ def parse_args():
     p.add_argument("--no-open", action="store_true", help="생성된 통합보고서/HTML 자동 열기 생략")
     p.add_argument("--no-telegram-images", action="store_true", help="텔레그램용 PNG 생성 생략")
     p.add_argument("--no-alert", action="store_true", help="텔레그램 텍스트 알림 생략")
+    p.add_argument("--alert-deadline", type=str, default="09:30",
+                   help="이 시각(KST, HH:MM)까지 5개 ETF가 안 모이면 모인 것만 알림 전송")
     p.add_argument("--alert-dry-run", action="store_true", help="알림 문구만 화면에 출력(전송·기록 없음)")
     return p.parse_args()
 
@@ -2745,8 +2747,7 @@ PAGE_URL = "https://sonjidol4-source.github.io/etf-compare/"
 RADAR_DPAPI_DIR = BASE.parent.parent / "kiwoom-flow-radar" / "data"
 
 
-def _load_radar_dpapi() -> Tuple[Optional[str], Optional[str]]:
-    name = os.environ.get("ETF_TG_DPAPI_FILE") or "entry-telegram.dpapi"
+def _load_radar_dpapi(name: str) -> Tuple[Optional[str], Optional[str]]:
     try:
         import ctypes
         from ctypes import wintypes
@@ -2770,7 +2771,10 @@ def _load_radar_dpapi() -> Tuple[Optional[str], Optional[str]]:
         return None, None
 
 
-def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
+def _load_alert_dests() -> list:
+    """알림 받을 곳 목록 [(이름, 토큰, chat_id)].
+    1) 환경변수/~/.etf_telegram.env 가 있으면 그 한 곳만
+    2) 없으면 수급 레이더 설정: 개인(entry) + 수급레이더 채널(board). 환경변수 ETF_TG_DPAPI_FILE로 쉼표 구분 지정 가능."""
     cfg = {k: os.environ.get(k) for k in ("ETF_TG_BOT_TOKEN", "ETF_TG_CHAT_ID")}
     if ALERT_ENV.exists():
         for line in ALERT_ENV.read_text(encoding="utf-8-sig").splitlines():
@@ -2779,9 +2783,17 @@ def _load_alert_cfg() -> Tuple[Optional[str], Optional[str]]:
                 k, v = k.strip(), v.strip().strip('"').strip("'")
                 if k in cfg and not cfg[k]:
                     cfg[k] = v
-    if not (cfg["ETF_TG_BOT_TOKEN"] and cfg["ETF_TG_CHAT_ID"]):
-        return _load_radar_dpapi()
-    return cfg["ETF_TG_BOT_TOKEN"] or None, cfg["ETF_TG_CHAT_ID"] or None
+    if cfg["ETF_TG_BOT_TOKEN"] and cfg["ETF_TG_CHAT_ID"]:
+        return [("env", cfg["ETF_TG_BOT_TOKEN"], cfg["ETF_TG_CHAT_ID"])]
+    names = [n.strip() for n in (os.environ.get("ETF_TG_DPAPI_FILE") or
+                                 "entry-telegram.dpapi,board-telegram.dpapi").split(",") if n.strip()]
+    dests, seen = [], set()
+    for n in names:
+        t, c = _load_radar_dpapi(n)
+        if t and c and (t, c) not in seen:  # 두 파일이 같은 곳이면 한 번만
+            seen.add((t, c))
+            dests.append((n.replace(".dpapi", ""), t, c))
+    return dests
 
 
 # 굵게+밑줄로 강조하는 기준: 신규 편입, 또는 증가율이 아래 값 이상
@@ -2834,25 +2846,10 @@ def _build_alert_text(key: str, res: dict, wlimit: int = 5, qlimit: int = 8) -> 
     return "\n".join(lines)
 
 
-def send_telegram_alerts(results: dict, dry_run: bool = False) -> None:
-    """아직 알리지 않은 (ETF, 기준일)만 모아 한 번에 보낸다. 실패해도 실행은 계속."""
-    token, chat_id = _load_alert_cfg()
-    if not dry_run and not (token and chat_id):
-        log.info("텔레그램 알림 생략: 토큰/채팅 ID 미설정 (~/.etf_telegram.env)")
-        return
-    try:
-        sent = json.loads(ALERT_STATE.read_text(encoding="utf-8")) if ALERT_STATE.exists() else {}
-    except Exception:
-        sent = {}
-    todo = [k for k in HTML_ORDER
-            if k in results and (dry_run or sent.get(k) != results[k]["_curr_d"].isoformat())]
-    if not todo:
-        log.info("텔레그램 알림: 새로 알릴 ETF 없음")
-        return
-
-    blocks = [_build_alert_text(k, results[k]) for k in todo]
-    chunks, cur = [], ""
-    for b in blocks:  # 텔레그램 한도 4096자 → 여유 있게 나눔
+def _chunk_alert_blocks(blocks: list, header: str = "") -> list:
+    """텔레그램 한도(4096자)를 넘지 않게 ETF 단위로 나눈다."""
+    chunks, cur = [], header
+    for b in blocks:
         if cur and len(cur) + len(b) + 2 > 3500:
             chunks.append(cur)
             cur = ""
@@ -2860,29 +2857,74 @@ def send_telegram_alerts(results: dict, dry_run: bool = False) -> None:
     if cur:
         chunks.append(cur)
     chunks[-1] += f"\n\n{PAGE_URL}"
+    return chunks
 
-    if dry_run:
-        print("\n\n──────\n\n".join(chunks))
+
+def send_telegram_alerts(results: dict, curr_d: date, dry_run: bool = False,
+                         deadline: str = "09:30") -> None:
+    """기준일 자료가 5개 ETF 모두 모였을 때 한 번에 보낸다.
+    마감 시각(KST)이 지나도 못 모이면 모인 것만 보내고, 나머지는 늦게 모이는 대로 따로 보낸다.
+    받는 곳마다 (ETF, 기준일) 전송 기록을 따로 두어 같은 내용을 두 번 보내지 않는다."""
+    fresh = [k for k in HTML_ORDER if k in results and results[k]["_curr_d"] == curr_d]
+    missing = [ETFS[k]["short_label"] for k in HTML_ORDER if k not in fresh]
+
+    if dry_run:  # 문구만 확인: 모든 ETF를 한 번 출력
+        keys = [k for k in HTML_ORDER if k in results]
+        print("\n\n──────\n\n".join(_chunk_alert_blocks([_build_alert_text(k, results[k]) for k in keys])))
         return
-    for c in chunks:
-        try:
-            r = requests.post(
-                f"https://api.telegram.org/bot{token}/sendMessage",
-                data={"chat_id": chat_id, "text": c, "parse_mode": "HTML",
-                      "disable_web_page_preview": "true"},
-                timeout=20,
-            )
-            ok = r.status_code == 200
-        except Exception as e:  # 예외 메시지에 토큰이 든 URL이 섞이므로 종류만 기록
-            log.warning(f"텔레그램 전송 실패: {type(e).__name__}")
-            return
-        if not ok:
-            log.warning(f"텔레그램 전송 실패: HTTP {r.status_code}")
-            return
-    for k in todo:
-        sent[k] = results[k]["_curr_d"].isoformat()
-    ALERT_STATE.write_text(json.dumps(sent, ensure_ascii=False, indent=1), encoding="utf-8")
-    log.info(f"텔레그램 알림 전송 완료: {', '.join(ETFS[k]['short_label'] for k in todo)}")
+
+    now_hm = datetime.now(KST).strftime("%H:%M")
+    if missing and now_hm < deadline:
+        log.info(f"텔레그램 알림 대기: 기준일({curr_d}) 자료 미수집 {', '.join(missing)} "
+                 f"(전부 모이거나 {deadline}이 되면 전송)")
+        return
+    if not fresh:
+        log.info("텔레그램 알림: 기준일 자료가 있는 ETF 없음")
+        return
+
+    dests = _load_alert_dests()
+    if not dests:
+        log.info("텔레그램 알림 생략: 받는 곳 설정 없음")
+        return
+    try:
+        state = json.loads(ALERT_STATE.read_text(encoding="utf-8")) if ALERT_STATE.exists() else {}
+    except Exception:
+        state = {}
+    if state and any(isinstance(v, str) for v in state.values()):  # 옛 형식(받는 곳 구분 없음) 이전
+        state = {"entry-telegram": state}
+
+    for name, token, chat_id in dests:
+        done = state.setdefault(name, {})
+        todo = [k for k in fresh if done.get(k) != curr_d.isoformat()]
+        if not todo:
+            log.info(f"텔레그램 알림[{name}]: 새로 알릴 ETF 없음")
+            continue
+        header = ""
+        if missing:
+            header = f"※ 아직 자료가 올라오지 않은 곳: {escape(', '.join(missing))}"
+        chunks = _chunk_alert_blocks([_build_alert_text(k, results[k]) for k in todo], header)
+        ok_all = True
+        for c in chunks:
+            try:
+                r = requests.post(
+                    f"https://api.telegram.org/bot{token}/sendMessage",
+                    data={"chat_id": chat_id, "text": c, "parse_mode": "HTML",
+                          "disable_web_page_preview": "true"},
+                    timeout=20,
+                )
+                ok = r.status_code == 200
+                reason = f"HTTP {r.status_code}"
+            except Exception as e:  # 예외 메시지에 토큰이 든 URL이 섞이므로 종류만 기록
+                ok, reason = False, type(e).__name__
+            if not ok:
+                log.warning(f"텔레그램 전송 실패[{name}]: {reason}")
+                ok_all = False
+                break
+        if ok_all:
+            for k in todo:
+                done[k] = curr_d.isoformat()
+            log.info(f"텔레그램 알림 전송 완료[{name}]: {', '.join(ETFS[k]['short_label'] for k in todo)}")
+        ALERT_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main():
@@ -3013,7 +3055,8 @@ def main():
 
     if html_results and not args.no_alert:
         try:
-            send_telegram_alerts(html_results, dry_run=args.alert_dry_run)
+            send_telegram_alerts(html_results, curr_d, dry_run=args.alert_dry_run,
+                                 deadline=args.alert_deadline)
         except Exception as e:
             log.warning(f"텔레그램 알림 처리 중 오류(무시): {type(e).__name__}: {e}")
 

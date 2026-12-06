@@ -6,7 +6,7 @@
 ## 현재 구성 (2026-12-05 변경: PC 실행 방식)
 | 항목 | 내용 |
 |---|---|
-| 실행 | **이 PC**의 Windows 작업 스케줄러 "ETF 비교 리포트 (PC 실행 후 GitHub 업로드)" — 평일 07:40, 09:15 |
+| 실행 | **이 PC**의 Windows 작업 스케줄러 "ETF 비교 리포트 (PC 실행 후 GitHub 업로드)" — 평일 07:40부터 09:30까지 5분마다 |
 | 하는 일 | `run_and_push.cmd` → `git pull` → 스크립트 실행(5개 ETF 모두 처리) → `data/raw`·`normalized`·`index.html` 커밋·push |
 | 배포 | push로 `data/mobile_site/index.html`이 바뀌면 `.github/workflows/daily.yml`이 GitHub Pages에 올림 (클라우드 예약 실행은 껐음) |
 | 주소 | https://sonjidol4-source.github.io/etf-compare/ |
@@ -20,12 +20,12 @@
 iPhone: Safari에서 위 주소를 열고 공유 → "홈 화면에 추가".
 (파일 앱에서 HTML 파일을 직접 열면 미리보기(Quick Look) 화면이라 탭·버튼이 눌리지 않습니다. 반드시 링크로 여세요.)
 
-## 텔레그램 텍스트 알림 (구현됨, 봇 토큰 설정 필요)
-- 보내는 내용: ETF별 **비중 증가 TOP5**, **수량 증가·감소 종목**(현금 제외) + 페이지 링크. 이미지 없음. **신규 편입, 비중 증가율 ≥20%, 수량 증가율 ≥10%**는 굵게+밑줄(기준은 스크립트의 `WEIGHT_RATE_HI`·`QTY_RATE_HI`).
-- 아침 실행 때 `run_and_push.cmd`가 스크립트를 돌리면서 같이 보냄. 같은 (ETF, 기준일)은 한 번만 보냄(`data/logs/alert_sent.json`) → 09:15 재실행 때는 새로 갱신된 ETF만 감.
-- 봇은 수급 레이더·피어앤펄스가 쓰는 것을 그대로 씀: `kiwoom-flow-radardataentry-telegram.dpapi`(개인 알림)를 Windows 계정으로 직접 해독해 읽음. 토큰 복사 없음. 수급레이더 채널로 보내려면 환경변수 `ETF_TG_DPAPI_FILE=board-telegram.dpapi`. 별도 봇을 쓰려면 `telegram_setup.py`(`~.etf_telegram.env`)가 우선 적용됨.
-- 별도 설정 필요 없음 (위 봇 사용).
-- 확인용: `python etf_compare_telegram_ready4.py --no-telegram-images --no-open --alert-dry-run` (전송 없이 문구만 출력), 끄기: `--no-alert`.
+## 텔레그램 텍스트 알림
+- 내용: ETF별 **비중 증가 TOP5**, **수량 증가·감소 종목**(현금 제외) + 페이지 링크. **신규 편입, 비중 증가율 ≥20%, 수량 증가율 ≥10%**는 굵게+밑줄(`WEIGHT_RATE_HI`·`QTY_RATE_HI`).
+- 받는 곳: 수급 레이더·피어앤펄스 봇의 **개인 대화**(`entry-telegram.dpapi`)와 **수급레이더 채널**(`board-telegram.dpapi`). `kiwoom-flow-radar\data`의 암호 파일(Windows 계정 암호화)을 직접 읽어 쓰며 토큰 복사 없음. 한 곳만 쓰려면 환경변수 `ETF_TG_DPAPI_FILE=entry-telegram.dpapi`. 다른 봇은 `telegram_setup.py`(`~\.etf_telegram.env`)가 우선.
+- 보내는 시점: 5개 ETF가 모두 기준일 자료로 갱신되면 한 번에 전송. `--alert-deadline`(기본 09:30 KST)까지 안 모이면 모인 것만 보내고 맨 위에 "아직 자료가 올라오지 않은 곳"을 표시, 나머지는 올라오는 대로 따로 전송.
+- 같은 (받는 곳, ETF, 기준일)은 한 번만 전송(`data/logs/alert_sent.json`).
+- 확인/끄기: `--alert-dry-run`(문구만 출력), `--no-alert`.
 
 ## 폴더 구성
 | 경로 | 설명 |
