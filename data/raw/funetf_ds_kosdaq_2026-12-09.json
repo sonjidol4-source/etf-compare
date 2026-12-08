@@ -1,0 +1,410 @@
+[
+  {
+    "ticker": "005290",
+    "grpItmNo": "005290",
+    "citmNm": "동진쎄미켐",
+    "evP": 3.13170536,
+    "icuStkc": 372,
+    "evAmt": 13764000
+  },
+  {
+    "ticker": "0147B0",
+    "grpItmNo": "0147B0",
+    "citmNm": "래블업",
+    "evP": 0.84890967,
+    "icuStkc": 325,
+    "evAmt": 3731000
+  },
+  {
+    "ticker": "0162D0",
+    "grpItmNo": "0162D0",
+    "citmNm": "동원파츠",
+    "evP": 1.26815865,
+    "icuStkc": 338,
+    "evAmt": 5573620
+  },
+  {
+    "ticker": "031980",
+    "grpItmNo": "031980",
+    "citmNm": "피에스케이홀딩스",
+    "evP": 2.74963913,
+    "icuStkc": 91,
+    "evAmt": 12084800
+  },
+  {
+    "ticker": "033160",
+    "grpItmNo": "033160",
+    "citmNm": "엠케이전자",
+    "evP": 0.39550408,
+    "icuStkc": 162,
+    "evAmt": 1738260
+  },
+  {
+    "ticker": "039030",
+    "grpItmNo": "039030",
+    "citmNm": "이오테크닉스",
+    "evP": 2.38905161,
+    "icuStkc": 35,
+    "evAmt": 10500000
+  },
+  {
+    "ticker": "039440",
+    "grpItmNo": "039440",
+    "citmNm": "에스티아이",
+    "evP": 0.85050237,
+    "icuStkc": 178,
+    "evAmt": 3738000
+  },
+  {
+    "ticker": "058470",
+    "grpItmNo": "058470",
+    "citmNm": "리노공업",
+    "evP": 4.15590316,
+    "icuStkc": 337,
+    "evAmt": 18265400
+  },
+  {
+    "ticker": "059090",
+    "grpItmNo": "059090",
+    "citmNm": "미코",
+    "evP": 3.07471852,
+    "icuStkc": 709,
+    "evAmt": 13513540
+  },
+  {
+    "ticker": "064290",
+    "grpItmNo": "064290",
+    "citmNm": "인텍플러스",
+    "evP": 3.02403877,
+    "icuStkc": 298,
+    "evAmt": 13290800
+  },
+  {
+    "ticker": "083450",
+    "grpItmNo": "083450",
+    "citmNm": "GST",
+    "evP": 0.59204112,
+    "icuStkc": 57,
+    "evAmt": 2602050
+  },
+  {
+    "ticker": "086670",
+    "grpItmNo": "086670",
+    "citmNm": "비엠티",
+    "evP": 0.79510368,
+    "icuStkc": 204,
+    "evAmt": 3494520
+  },
+  {
+    "ticker": "089890",
+    "grpItmNo": "089890",
+    "citmNm": "코세스",
+    "evP": 0.96699708,
+    "icuStkc": 136,
+    "evAmt": 4250000
+  },
+  {
+    "ticker": "092870",
+    "grpItmNo": "092870",
+    "citmNm": "엑시콘",
+    "evP": 4.62010727,
+    "icuStkc": 343,
+    "evAmt": 20305600
+  },
+  {
+    "ticker": "093520",
+    "grpItmNo": "093520",
+    "citmNm": "매커스",
+    "evP": 0.46905047,
+    "icuStkc": 70,
+    "evAmt": 2061500
+  },
+  {
+    "ticker": "095340",
+    "grpItmNo": "095340",
+    "citmNm": "ISC",
+    "evP": 0.5956702,
+    "icuStkc": 22,
+    "evAmt": 2618000
+  },
+  {
+    "ticker": "095610",
+    "grpItmNo": "095610",
+    "citmNm": "테스",
+    "evP": 0.85719172,
+    "icuStkc": 42,
+    "evAmt": 3767400
+  },
+  {
+    "ticker": "121600",
+    "grpItmNo": "121600",
+    "citmNm": "나노신소재",
+    "evP": 4.06377678,
+    "icuStkc": 243,
+    "evAmt": 17860500
+  },
+  {
+    "ticker": "122640",
+    "grpItmNo": "122640",
+    "citmNm": "예스티",
+    "evP": 1.30910927,
+    "icuStkc": 232,
+    "evAmt": 5753600
+  },
+  {
+    "ticker": "137400",
+    "grpItmNo": "137400",
+    "citmNm": "피엔티",
+    "evP": 3.07068216,
+    "icuStkc": 498,
+    "evAmt": 13495800
+  },
+  {
+    "ticker": "144960",
+    "grpItmNo": "144960",
+    "citmNm": "뉴파워프라즈마",
+    "evP": 3.56006459,
+    "icuStkc": 1537,
+    "evAmt": 15646660
+  },
+  {
+    "ticker": "159010",
+    "grpItmNo": "159010",
+    "citmNm": "아스플로",
+    "evP": 5.38344339,
+    "icuStkc": 790,
+    "evAmt": 23660500
+  },
+  {
+    "ticker": "170920",
+    "grpItmNo": "170920",
+    "citmNm": "엘티씨",
+    "evP": 0.65518034,
+    "icuStkc": 79,
+    "evAmt": 2879550
+  },
+  {
+    "ticker": "171090",
+    "grpItmNo": "171090",
+    "citmNm": "선익시스템",
+    "evP": 3.74453123,
+    "icuStkc": 223,
+    "evAmt": 16457400
+  },
+  {
+    "ticker": "174900",
+    "grpItmNo": "174900",
+    "citmNm": "앱클론",
+    "evP": 0.82274387,
+    "icuStkc": 160,
+    "evAmt": 3616000
+  },
+  {
+    "ticker": "195940",
+    "grpItmNo": "195940",
+    "citmNm": "HK이노엔",
+    "evP": 0.95036473,
+    "icuStkc": 102,
+    "evAmt": 4176900
+  },
+  {
+    "ticker": "199800",
+    "grpItmNo": "199800",
+    "citmNm": "툴젠",
+    "evP": 0.70571447,
+    "icuStkc": 89,
+    "evAmt": 3101650
+  },
+  {
+    "ticker": "200470",
+    "grpItmNo": "200470",
+    "citmNm": "에이팩트",
+    "evP": 0.67551231,
+    "icuStkc": 511,
+    "evAmt": 2968910
+  },
+  {
+    "ticker": "218410",
+    "grpItmNo": "218410",
+    "citmNm": "RFHIC",
+    "evP": 4.86947875,
+    "icuStkc": 304,
+    "evAmt": 21401600
+  },
+  {
+    "ticker": "222800",
+    "grpItmNo": "222800",
+    "citmNm": "심텍",
+    "evP": 4.84538346,
+    "icuStkc": 197,
+    "evAmt": 21295700
+  },
+  {
+    "ticker": "226950",
+    "grpItmNo": "226950",
+    "citmNm": "올릭스",
+    "evP": 1.83328994,
+    "icuStkc": 78,
+    "evAmt": 8057400
+  },
+  {
+    "ticker": "232140",
+    "grpItmNo": "232140",
+    "citmNm": "와이씨",
+    "evP": 1.44747859,
+    "icuStkc": 459,
+    "evAmt": 6361740
+  },
+  {
+    "ticker": "236200",
+    "grpItmNo": "236200",
+    "citmNm": "슈프리마",
+    "evP": 1.01960172,
+    "icuStkc": 68,
+    "evAmt": 4481200
+  },
+  {
+    "ticker": "252990",
+    "grpItmNo": "252990",
+    "citmNm": "샘씨엔에스",
+    "evP": 4.12090925,
+    "icuStkc": 1404,
+    "evAmt": 18111600
+  },
+  {
+    "ticker": "253590",
+    "grpItmNo": "253590",
+    "citmNm": "네오셈",
+    "evP": 3.32819462,
+    "icuStkc": 1198,
+    "evAmt": 14627580
+  },
+  {
+    "ticker": "290550",
+    "grpItmNo": "290550",
+    "citmNm": "디케이티",
+    "evP": 6.58456752,
+    "icuStkc": 981,
+    "evAmt": 28939500
+  },
+  {
+    "ticker": "298380",
+    "grpItmNo": "298380",
+    "citmNm": "에이비엘바이오",
+    "evP": 1.04663213,
+    "icuStkc": 92,
+    "evAmt": 4600000
+  },
+  {
+    "ticker": "308430",
+    "grpItmNo": "308430",
+    "citmNm": "셀비온",
+    "evP": 1.15465139,
+    "icuStkc": 383,
+    "evAmt": 5074750
+  },
+  {
+    "ticker": "310210",
+    "grpItmNo": "310210",
+    "citmNm": "보로노이",
+    "evP": 1.7326995,
+    "icuStkc": 43,
+    "evAmt": 7615300
+  },
+  {
+    "ticker": "319660",
+    "grpItmNo": "319660",
+    "citmNm": "피에스케이",
+    "evP": 2.05349224,
+    "icuStkc": 109,
+    "evAmt": 9025200
+  },
+  {
+    "ticker": "327260",
+    "grpItmNo": "327260",
+    "citmNm": "RF머트리얼즈",
+    "evP": 0.2994278,
+    "icuStkc": 47,
+    "evAmt": 1316000
+  },
+  {
+    "ticker": "331740",
+    "grpItmNo": "331740",
+    "citmNm": "아우토크립트",
+    "evP": 0.56859428,
+    "icuStkc": 300,
+    "evAmt": 2499000
+  },
+  {
+    "ticker": "345290",
+    "grpItmNo": "345290",
+    "citmNm": "영광와이케이엠씨",
+    "evP": 1.55905412,
+    "icuStkc": 957,
+    "evAmt": 6852120
+  },
+  {
+    "ticker": "425420",
+    "grpItmNo": "425420",
+    "citmNm": "티에프이",
+    "evP": 1.79602074,
+    "icuStkc": 156,
+    "evAmt": 7893600
+  },
+  {
+    "ticker": "357780",
+    "grpItmNo": "357780",
+    "citmNm": "솔브레인",
+    "evP": 1.79508787,
+    "icuStkc": 31,
+    "evAmt": 7889500
+  },
+  {
+    "ticker": "403870",
+    "grpItmNo": "403870",
+    "citmNm": "HPSP",
+    "evP": 0.98438027,
+    "icuStkc": 104,
+    "evAmt": 4326400
+  },
+  {
+    "ticker": "420770",
+    "grpItmNo": "420770",
+    "citmNm": "기가비스",
+    "evP": 0.73810318,
+    "icuStkc": 40,
+    "evAmt": 3244000
+  },
+  {
+    "ticker": "445180",
+    "grpItmNo": "445180",
+    "citmNm": "퓨릿",
+    "evP": 0.29322082,
+    "icuStkc": 178,
+    "evAmt": 1288720
+  },
+  {
+    "ticker": "471800",
+    "grpItmNo": "471800",
+    "citmNm": "에이엘로봇",
+    "evP": 1.04643646,
+    "icuStkc": 266,
+    "evAmt": 4599140
+  },
+  {
+    "ticker": "493410",
+    "grpItmNo": "493410",
+    "citmNm": "넥스아이",
+    "evP": 1.08163515,
+    "icuStkc": 1306,
+    "evAmt": 4753840
+  },
+  {
+    "ticker": "",
+    "grpItmNo": "",
+    "citmNm": "원화현금",
+    "evP": 0.07624419,
+    "icuStkc": 335097,
+    "evAmt": 335097
+  }
+]
